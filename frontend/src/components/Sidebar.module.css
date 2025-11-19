@@ -1,0 +1,104 @@
+/* frontend/src/components/Sidebar.module.css */
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #2c3e50; /* Professional Dark Blue/Grey */
+  color: #ecf0f1;
+  display: flex;
+  flex-direction: column;
+  position: fixed; /* Keeps it fixed while scrolling */
+  left: 0;
+  top: 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Profile Section --- */
+.profileSection {
+  padding: 30px 20px;
+  background-color: #243342; /* Slightly darker for contrast */
+  border-bottom: 1px solid #34495e;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background-color: #3498db; /* Blue Circle */
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  border: 3px solid #2c3e50;
+  box-shadow: 0 0 0 2px #3498db;
+}
+
+.profileName {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profileId {
+  font-size: 0.85rem;
+  color: #bdc3c7; /* Light grey text */
+  margin-top: 5px;
+}
+
+/* --- Navigation Links --- */
+.navLinks {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  flex-grow: 1; /* Pushes logout button to bottom */
+}
+
+.navItem {
+  width: 100%;
+}
+
+.link {
+  display: block;
+  padding: 15px 25px;
+  color: #bdc3c7;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.link:hover {
+  background-color: #34495e;
+  color: white;
+  border-left: 4px solid #3498db; /* Blue highlight on hover */
+  padding-left: 30px; /* Slide effect */
+}
+
+/* --- Logout Button --- */
+.logoutBtn {
+  margin: 20px;
+  padding: 12px;
+  background-color: #e74c3c; /* Red */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logoutBtn:hover {
+  background-color: #c0392b; /* Darker Red */
+}

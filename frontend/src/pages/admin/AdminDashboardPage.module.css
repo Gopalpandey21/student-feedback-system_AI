@@ -1,0 +1,132 @@
+/* frontend/src/pages/admin/AdminDashboardPage.module.css */
+
+.dashboardContainer {
+  margin-left: 260px; /* Matches Sidebar width to prevent overlap */
+  padding: 40px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.title {
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  border-bottom: 3px solid #3498db; /* Blue accent */
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* --- Grid Layout --- */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* --- Card Design --- */
+.card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid transparent; /* Placeholder for specific colors */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Card Typography --- */
+.cardTitle {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-bottom: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0;
+  line-height: 1;
+}
+
+.subText {
+  font-size: 0.9rem;
+  color: #95a5a6;
+  margin-top: 10px;
+}
+
+/* --- Specific Card Styles --- */
+.ratingCard {
+  border-top-color: #3498db; /* Blue */
+}
+
+.facultyCard {
+  border-top-color: #e67e22; /* Orange */
+}
+
+.feedbackCard {
+  border-top-color: #2ecc71; /* Green */
+}
+
+.studentCard {
+  border-top-color: #9b59b6; /* Purple */
+}
+
+/* --- Faculty List Items inside Card --- */
+.facultyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.facultyItem:last-child {
+  border-bottom: none;
+}
+
+.facultyName {
+  font-weight: 600;
+  color: #34495e;
+}
+
+.facultyRating {
+  background-color: #e8f6fd;
+  color: #3498db;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* --- States --- */
+.loading {
+  text-align: center;
+  color: #3498db;
+  font-size: 1.2rem;
+  margin-top: 50px;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #c0392b;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #fca5a5;
+}

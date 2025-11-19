@@ -1,0 +1,101 @@
+/* frontend/src/pages/DashboardPage.module.css */
+
+/* The main container pushed to the right of the fixed sidebar */
+.dashboardContainer {
+  margin-left: 260px; /* This MUST match your AdminSidebar width */
+  padding: 30px;
+  background-color: #f4f6f9; /* Light professional grey background */
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  flex-grow: 1; /* Add this to ensure it takes available space */
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.title {
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* --- The Grid Layout for Cards --- */
+.statsGrid {
+  display: grid;
+  /* Creates columns that auto-fit (min width 300px) */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* --- Card Design --- */
+.card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-top: 4px solid #3498db; /* Blue accent top border */
+}
+
+.card:hover {
+  transform: translateY(-5px); /* Slight lift effect */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cardTitle {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- Specific Styles for Content --- */
+.facultyName {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.ratingBadge {
+  background-color: #27ae60; /* Green */
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.infoText {
+  color: #7f8c8d;
+  line-height: 1.5;
+}
+
+/* --- Loading / Error States --- */
+.loading {
+  color: #3498db;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #dc2626;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #fca5a5;
+  margin-bottom: 20px;
+}

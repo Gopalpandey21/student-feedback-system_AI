@@ -1,0 +1,159 @@
+/* frontend/src/pages/admin/ManageStudentsPage.module.css */
+
+.container {
+  margin-left: 260px; /* Sidebar width */
+  padding: 40px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.title {
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  border-bottom: 3px solid #27ae60; /* Green accent for Students */
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* --- Filter Section --- */
+.filterSection {
+  background-color: white;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.filterLabel {
+  font-weight: 600;
+  color: #34495e;
+  white-space: nowrap;
+}
+
+.input {
+  padding: 10px 15px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100px;
+  transition: border-color 0.3s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.filterButton {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.filterButton:hover {
+  background-color: #2980b9;
+}
+
+/* --- Table Design --- */
+.tableCard {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Ensures rounded corners on table */
+  border: 1px solid #e0e0e0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.table th {
+  padding: 18px 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #ecf0f1;
+  transition: background-color 0.2s;
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f8ff; /* Light blue hover effect */
+}
+
+.table td {
+  padding: 15px 20px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* --- Specific Column Styles --- */
+.studentId {
+  font-family: 'Consolas', monospace;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.attendanceBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+/* --- States --- */
+.loading {
+  text-align: center;
+  color: #3498db;
+  font-size: 1.2rem;
+  margin-top: 50px;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #c0392b;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #fca5a5;
+}
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: #95a5a6;
+  font-size: 1.1rem;
+}

@@ -1,0 +1,174 @@
+/* frontend/src/pages/FeedbackPage.module.css */
+
+.container {
+  margin-left: 260px;
+  padding: 40px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header {
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #3498db;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  max-width: 700px;
+  margin: 0 auto; /* Center the card */
+  border-top: 5px solid #2ecc71; /* Green accent for active form */
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.cardSubtitle {
+  color: #7f8c8d;
+  font-size: 1rem;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+/* --- Form Elements --- */
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #34495e;
+}
+
+.select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fff;
+  transition: border-color 0.3s;
+}
+
+.select:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.select:disabled {
+  background-color: #ecf0f1;
+  cursor: not-allowed;
+}
+
+/* --- Range Slider --- */
+.rangeContainer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rangeInput {
+  flex-grow: 1;
+  cursor: pointer;
+}
+
+.rangeValue {
+  font-weight: bold;
+  color: #3498db;
+  font-size: 1.1rem;
+  width: 30px;
+  text-align: center;
+}
+
+/* --- Textarea --- */
+.textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 1rem;
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.textarea:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+/* --- Button --- */
+.submitButton {
+  width: 100%;
+  padding: 14px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin-top: 10px;
+}
+
+.submitButton:hover {
+  background-color: #2980b9;
+}
+
+.submitButton:active {
+  transform: scale(0.98);
+}
+
+/* --- Messages --- */
+.loading {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 1.2rem;
+  margin-top: 50px;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #c0392b;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid #fca5a5;
+}
+
+.success {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid #c3e6cb;
+}
+
+.emptyState {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 1.2rem;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
