@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser'; // Import cookie-parser
 import connectDB from './config/db.js';
 // ... all your other imports
 import adminRoutes from './routes/adminRoutes.js'; // Import admin routes
+import questionRoutes from './routes/questionRoutes.js';
 
 // ... all your other app.use()
  // Use admin routes
@@ -43,6 +44,7 @@ app.use(cors({
 app.use('/api/students', studentRoutes);
 app.use('/api/faculty', facultyRoutes); // Use faculty routes
 app.use('/api/feedback', feedbackRoutes); // Use feedback routes
+app.use('/api/questions', questionRoutes); // Register the new route
 
 // --- Start Server ---
 app.listen(port, () => console.log(`Server running on port ${port}`));

@@ -8,7 +8,7 @@ const AdminSidebar = () => {
 
   return (
     <nav className={styles.sidebar}>
-      
+
       {/* Header */}
       <div className={styles.header}>
         <h3>Portal</h3>
@@ -16,7 +16,7 @@ const AdminSidebar = () => {
       </div>
 
       <ul className={styles.navSection}>
-        
+
         {/* --- OVERVIEW SECTION --- */}
         <li className={styles.sectionLabel}>Overview</li>
         <li>
@@ -40,6 +40,8 @@ const AdminSidebar = () => {
           </Link>
         </li>
 
+
+
         <div className={styles.divider}></div>
 
         {/* --- ACTIONS SECTION --- */}
@@ -60,6 +62,11 @@ const AdminSidebar = () => {
           </Link>
         </li>
 
+        <li>
+          <Link to="/admin/upload-questions" className={styles.link}>
+            + Upload Questions
+          </Link>
+        </li>
       </ul>
 
       {/* Logout Button */}

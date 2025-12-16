@@ -6,7 +6,7 @@ import Faculty from '../models/facultyModel.js';
 import Course from '../models/courseModel.js';
 import Feedback from '../models/feedbackModel.js';
 import mongoose from 'mongoose';
-
+import Question from '../models/questionModel.js';
 // @desc    Register a new admin (TEMPORARY)
 // @route   POST /api/admin/register
 // @access  Public
@@ -240,6 +240,43 @@ const getFilteredFaculty = asyncHandler(async (req, res) => {
   }
 });
 
+
+// new 
+
+const uploadQuestionsJson = asyncHandler(async (req, res) => {
+  // 1. Check if file exists from Multer middleware
+  if (!req.file) {
+    res.status(400);
+    throw new Error('No file uploaded');
+  }
+
+  try {
+    // 2. Convert buffer to string and parse JSON
+    const jsonString = req.file.buffer.toString('utf8');
+    let questionsData = JSON.parse(jsonString);
+
+    // 3. Basic Validation (Ensure it's an array)
+    if (!Array.isArray(questionsData)) {
+         res.status(400);
+         throw new Error('Invalid JSON format. Must be an array of question objects.');
+    }
+
+    // 4. Strategy: Replace existing questions with new ones.
+    // First, delete all existing questions.
+    await Question.deleteMany({});
+
+    // Second, insert the new questions
+    await Question.insertMany(questionsData);
+
+    res.status(200).json({ message: `Successfully imported ${questionsData.length} questions.` });
+
+  } catch (error) {
+    // Handle JSON parse errors or validation errors
+    console.error("JSON Upload Error:", error);
+    res.status(400);
+    throw new Error(error.message || 'Failed to process JSON file');
+  }
+});
 export {
   registerAdmin,
   loginAdmin,
@@ -251,4 +288,5 @@ export {
   addFaculty,
   addCourse,
   enrollStudent,
+  uploadQuestionsJson
 };

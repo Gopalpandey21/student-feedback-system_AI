@@ -1,25 +1,46 @@
+/* frontend/src/pages/SignUpPage.module.css */
+
 .formContainer {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #f0f2f5;
-  font-family: Arial, sans-serif;
+  width: 100%;
+
+  /* Background Image Settings */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Dark Overlay for readability */
+  background-color: rgba(0, 0, 0, 0.4);
+  background-blend-mode: overlay;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .formBox {
-  background: #ffffff;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  /* --- GLASSMORPHISM EFFECT --- */
+  background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+  backdrop-filter: blur(15px); /* Blur background */
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white border */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Layout */
+  padding: 2.5rem;
+  border-radius: 16px;
   width: 100%;
-  max-width: 450px;
+  max-width: 550px;
   text-align: center;
+  color: white; /* White text for contrast */
 }
 
 .formBox h1 {
   margin-bottom: 1.5rem;
-  color: #333;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  font-weight: 700;
 }
 
 .formGroup {
@@ -31,48 +52,71 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  color: #555;
+  color: #f0f0f0; /* Light grey text */
 }
 
 .formGroup input {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-sizing: border-box; /* Important for padding */
+  
+  /* Semi-transparent input background */
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.formGroup input:focus {
+  outline: none;
+  background: white;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  transform: scale(1.02);
 }
 
 .error {
-  color: #d9534f;
+  color: #ff6b6b;
+  background-color: rgba(255, 0, 0, 0.1);
+  padding: 10px;
+  border-radius: 6px;
   margin-bottom: 1rem;
   font-size: 0.9rem;
+  border: 1px solid rgba(255, 107, 107, 0.5);
 }
 
 .submitButton {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.8rem;
   border: none;
-  border-radius: 4px;
-  background-color: #007bff;
+  border-radius: 6px;
+  
+  /* Gradient Button */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
   color: white;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 10px;
 }
 
 .submitButton:hover {
-  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
 }
 
 .loginLink {
   margin-top: 1.5rem;
   font-size: 0.9rem;
+  color: #e0e0e0;
 }
 
 .loginLink a {
-  color: #007bff;
+  color: #ffd700; /* Gold color for links */
   text-decoration: none;
+  font-weight: bold;
 }
 
 .loginLink a:hover {

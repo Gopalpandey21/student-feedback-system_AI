@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import styles from './LoginPage.module.css';
-import { useAuth } from '../context/AuthContext'; // <-- 1. Import the AuthContext hook
+import { useAuth } from '../context/AuthContext'; 
+import clgimg from '../assets/clgimg.jpg'; 
+// Imported as collageBg
 
 const LoginPage = () => {
   const [studentId, setStudentId] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-  const { setUserInfo } = useAuth(); // <-- 2. Get the setUserInfo function from context
+  const { setUserInfo } = useAuth(); 
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -23,18 +25,21 @@ const LoginPage = () => {
 
       console.log('Login Successful:', data);
       
-      setUserInfo(data); // <-- 3. (CRITICAL) Set the user in global state
+      setUserInfo(data); 
       
       navigate('/dashboard'); 
 
     } catch (err) {
-      console.error('Login Error:', err.response.data.message);
-      setError(err.response.data.message || 'Login failed');
+      console.error('Login Error:', err.response?.data?.message);
+      setError(err.response?.data?.message || 'Login failed');
     }
   };
 
   return (
-    <div className={styles.loginContainer}>
+    <div 
+      className={styles.loginContainer} 
+      style={{ backgroundImage: `url(${clgimg})` }} // Use the correct variable name
+    >
       <div className={styles.loginBox}>
         <h1>Student Login</h1>
         <form onSubmit={submitHandler}>

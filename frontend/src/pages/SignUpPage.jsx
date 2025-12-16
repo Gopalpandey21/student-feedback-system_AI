@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom'; // Import Link
-import styles from './SignUpPage.module.css'; // <-- 1. Import the CSS Module
+import { useNavigate, Link } from 'react-router-dom';
+import styles from './SignUpPage.module.css'; // Import the CSS Module
+import clgimg from '../assets/clgimg.jpg'; // Import the image
 
 const SignUpPage = () => {
   const [studentId, setStudentId] = useState('');
@@ -32,16 +33,21 @@ const SignUpPage = () => {
 
       console.log('Registration Successful:', data);
       alert('Account created! You can now log in.');
-      navigate('/login'); // Redirect to login page
+      navigate('/login'); 
       
     } catch (err) {
-      console.error('Sign Up Error:', err.response.data.message);
-      setError(err.response.data.message || 'Sign up failed');
+      console.error('Sign Up Error:', err.response?.data?.message);
+      setError(err.response?.data?.message || 'Sign up failed');
     }
   };
 
   return (
-    <div className={styles.formContainer}> {/* <-- 2. Apply styles */}
+    <div 
+      className={styles.formContainer} // Use the correct class from CSS module
+      style={{ backgroundImage: `url(${clgimg})` }} // Apply background image here
+    >
+      {/* Remove the extra wrapper div, the formContainer is the wrapper */}
+      
       <div className={styles.formBox}>
         <h1>Create Your Account</h1>
         <form onSubmit={submitHandler}>

@@ -3,6 +3,11 @@ import Feedback from '../models/feedbackModel.js';
 import Faculty from '../models/facultyModel.js';
 import Course from '../models/courseModel.js';
 import Student from '../models/studentModel.js'; // <-- 1. IMPORTED STUDENT MODEL
+import course from '../models/courseModel.js'; // <-- 1. IMPORTED STUDENT MODEL
+
+
+
+
 
 // @desc    Submit new feedback
 // @route   POST /api/feedback
@@ -28,6 +33,16 @@ const submitFeedback = asyncHandler(async (req, res) => {
   if (!course) {
     res.status(404);
     throw new Error('Course not found for the given ID');
+  }
+
+  const alreadySubmitted = await Feedback.findOne({
+    student: req.student._id,
+    course: courseId
+  });
+
+  if (alreadySubmitted) {
+    res.status(400); // Bad Request
+    throw new Error('You have already submitted feedback for this course.');
   }
   // --- END FIX ---
 
@@ -94,6 +109,8 @@ const getPendingFeedback = asyncHandler(async (req, res) => {
   res.status(200).json(pendingCourses);
 });
 // --- END NEW FUNCTION ---
+
+
 
 
 export {

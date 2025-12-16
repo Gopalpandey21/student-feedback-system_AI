@@ -8,6 +8,9 @@ import DashboardPage from './pages/DashboardPage';
 import FeedbackPage from './pages/FeedbackPage';
 import PreviousFeedbackPage from './pages/PreviousFeedbackPage';
 
+import { AuthProvider } from './context/AuthContext';
+import { AdminAuthProvider } from './context/AdminAuthContext';
+
 // --- Admin Pages ---
 import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
@@ -23,12 +26,16 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminProtectedRoute from './components/AdminProtectedRoute';
 import EnrollStudentPage from './pages/admin/EnrollStudentPage'; // Import the page
 import ViewFacultyPage from './pages/admin/ViewFacultyPage';
+import UploadQuestionsPage from './pages/admin/UploadQuestionsPage';
 // chatbot 
 import ChatbotWidget from './components/chatBot/ChatbotWidget';
+
+import TitleManager from './components/TitleManager';
 function App() {
   return (
     <BrowserRouter>
     <ChatbotWidget />
+    <TitleManager />
       <Routes>
         {/* --- Public Routes --- */}
         <Route path="/login" element={<LoginPage />} />
@@ -54,6 +61,7 @@ function App() {
           {/* 2. Add this line inside the AdminProtectedRoute wrapper */}
           {/* <Route path="designate-feedback" element={<DesignateFeedbackFacultyPage />} /> */}
           <Route path="view-faculty" element={<ViewFacultyPage />} />
+          <Route path="upload-questions" element={<UploadQuestionsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
